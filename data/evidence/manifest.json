@@ -1,0 +1,35 @@
+{
+  "captured": "2026-08-14",
+  "files": {
+    "AGENTS.md": {
+      "bytes": 20039,
+      "redactions": 1,
+      "sha256": "1561ff7d46923a04288e15946666c19313509e08736feccdaef02cd923602cb8",
+      "source": "AGENTS.md"
+    },
+    "RESULTS.md": {
+      "bytes": 26459,
+      "redactions": 0,
+      "sha256": "eb5989f9edcf8b1eb5541e569eca3eb2073efa12c868fe8812297a07755fdf82",
+      "source": "RESULTS.md"
+    },
+    "STATE.md": {
+      "bytes": 94828,
+      "redactions": 0,
+      "sha256": "b90febd2eb219ebf386dd94a497a27392aa079a65514b83b658dfe0de062c034",
+      "source": "STATE.md"
+    },
+    "THROUGHPUT.md": {
+      "bytes": 3855,
+      "redactions": 0,
+      "sha256": "6ae347bbad9fd656233e29286d8b41ac3bb16ce8e11ce63296634647a8892a1f",
+      "source": "THROUGHPUT.md"
+    },
+    "runs.jsonl": {
+      "bytes": 563820,
+      "redactions": 14,
+      "sha256": "7eec9bc1e036caf4088a00343056248f6ea1d7cdf4796275ab045992359e3e25",
+      "source": "logs/runs.jsonl"
+    }
+  }
+}
