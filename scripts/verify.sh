@@ -205,7 +205,9 @@ else:
     fenced = re.findall(r"```(?:text)?\n(.*?)```", status, flags=re.S)
     if not fenced or len(fenced[0].splitlines()) < 20:
         problems.append("the Status transcript is too short to be a real run")
-print(f"   {len(readme.splitlines())} lines, {len(problems)} problem(s)")
+# The line count is deliberately not printed. This transcript gets pasted into the README, and a
+# number that changes when it is pasted can never match the run that produced it.
+print(f"   status section, unfinished section, pasted transcript, {len(problems)} problem(s)")
 sys.exit(1 if problems else 0)
 EOF
 check $?
