@@ -183,8 +183,55 @@ rm -rf "$CONTROL"
 
 step "the README carries a real transcript"
 "$PY" - <<'EOF'
+import os
 import re
 import sys
+
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+         "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+         "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+         "twenty": 20, "twenty one": 21, "twenty two": 22, "twenty three": 23}
+
+
+def spelled(readme, pattern, label, problems):
+    """A count written out in the README prose, read back as a number."""
+    match = re.search(pattern, readme, re.I | re.M)
+    if not match:
+        problems.append(f"the README no longer states {label}")
+        return None
+    word = " ".join(match.group(1).lower().split())
+    if word not in WORDS:
+        problems.append(f"the README states {label} as {word!r}, which is not a number")
+        return None
+    return WORDS[word]
+
+
+def counts_agree(readme, transcript):
+    """A count in the README is a claim like any other, so check it against the real run."""
+    problems = []
+    steps = re.search(r"VERIFY PASSED: fleet-playbook, (\d+) of (\d+) steps", transcript)
+    sabotages = re.search(r"(\d+) of (\d+) sabotages caught \((\d+) attack, (\d+) fatal, "
+                          r"(\d+) guard\)", transcript)
+    if not steps or not sabotages:
+        return ["the pasted transcript does not carry the step and sabotage totals"]
+
+    pairs = [
+        (r"^([A-Za-z]+) steps\.", "the number of verify steps", int(steps.group(2))),
+        (r"breaks the build ([a-z]+(?: [a-z]+)?) ways", "the number of sabotages",
+         int(sabotages.group(2))),
+        (r"scored as ([a-z]+(?: [a-z]+)?) attacks", "the attack count", int(sabotages.group(3))),
+        (r"([a-z]+(?: [a-z]+)?) dormant guards", "the guard count", int(sabotages.group(5))),
+        (r"against ([a-z]+(?: [a-z]+)?) probe files", "the probe count",
+         len([n for n in os.listdir("scripts/probes") if n.startswith("probe_")])),
+        (r"^([A-Za-z]+) chapters on", "the chapter count",
+         len([n for n in os.listdir("content/chapters") if n.endswith(".md")])),
+    ]
+    for pattern, label, actual in pairs:
+        stated = spelled(readme, pattern, label, problems)
+        if stated is not None and stated != actual:
+            problems.append(f"the README says {label} is {stated}, the run says {actual}")
+    return problems
+
 
 with open("README.md", encoding="utf-8") as handle:
     readme = handle.read()
@@ -205,6 +252,8 @@ else:
     fenced = re.findall(r"```(?:text)?\n(.*?)```", status, flags=re.S)
     if not fenced or len(fenced[0].splitlines()) < 20:
         problems.append("the Status transcript is too short to be a real run")
+    else:
+        problems += counts_agree(readme, fenced[0])
 # The line count is deliberately not printed. This transcript gets pasted into the README, and a
 # number that changes when it is pasted can never match the run that produced it.
 print(f"   status section, unfinished section, pasted transcript, {len(problems)} problem(s)")
