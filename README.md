@@ -3,6 +3,8 @@
 Operating notes for running a fleet of coding agents, computed from that fleet's own run log
 rather than written from memory.
 
+**[The findings, recomputed from the record →](https://jesserweigel.github.io/fleet-playbook/)**
+
 Catalog task: `SAAS-027`. One of a public catalog of build ideas:
 https://github.com/JesseRWeigel/722-things-to-build
 
